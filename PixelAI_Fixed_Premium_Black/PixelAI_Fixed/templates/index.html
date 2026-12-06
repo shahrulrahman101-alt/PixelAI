@@ -1,0 +1,95 @@
+
+{% extends "base.html" %}
+{% block title %}PixelAI - AI Image Studio{% endblock %}
+
+{% block content %}
+
+{% if current_user %}
+
+<section class="welcome">
+    <div>
+        <span class="eyebrow">AI CREATIVE STUDIO</span>
+        <h1>Create something <span>extraordinary.</span></h1>
+        <p>Turn your imagination into stunning AI-generated images.</p>
+    </div>
+</section>
+
+<section class="usage-panel">
+    <div>
+        <small>YOUR CURRENT PLAN</small>
+        <h2>{{ plan.name }}</h2>
+    </div>
+    <div>
+        <small>DAILY USAGE</small>
+        <h2>{{ user.daily_count or 0 }} / {{ plan.limit }}</h2>
+    </div>
+    <div>
+        <small>REMAINING</small>
+        <h2>{{ remaining }}</h2>
+    </div>
+</section>
+
+<section class="generator-panel">
+    <div class="section-heading">
+        <span class="eyebrow">IMAGE GENERATOR</span>
+        <h2>Bring your ideas to life.</h2>
+    </div>
+
+    <form action="{{ url_for('generate') }}" method="POST">
+        <label for="prompt">Describe your image</label>
+        <textarea
+            id="prompt"
+            name="prompt"
+            maxlength="2000"
+            placeholder="A cinematic futuristic city at night, beautiful architecture, ultra detailed..."
+            required
+        ></textarea>
+
+        <div class="generator-bottom">
+            <span>Powered by Cloudflare Workers AI</span>
+            <button class="primary-button" type="submit">
+                Generate Image →
+            </button>
+        </div>
+    </form>
+</section>
+
+<div class="quick-links">
+    <a href="{{ url_for('gallery') }}">View your gallery →</a>
+    <a href="{{ url_for('pricing') }}">Explore plans →</a>
+</div>
+
+{% else %}
+
+<section class="hero">
+    <span class="eyebrow">THE NEXT GENERATION AI STUDIO</span>
+    <h1>Your imagination.<br><span>Our intelligence.</span></h1>
+    <p>Create beautiful AI images from simple text prompts. Experience a smarter creative studio.</p>
+
+    <div class="hero-actions">
+        <a class="primary-button" href="{{ url_for('register') }}">Get Started →</a>
+        <a class="secondary-button" href="{{ url_for('pricing') }}">View Pricing</a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <span>01</span>
+        <h3>AI Generation</h3>
+        <p>Transform text prompts into original images.</p>
+    </div>
+    <div class="feature-card">
+        <span>02</span>
+        <h3>Your Gallery</h3>
+        <p>Keep your generated creations organized.</p>
+    </div>
+    <div class="feature-card">
+        <span>03</span>
+        <h3>Flexible Plans</h3>
+        <p>Choose the image generation limit that fits your needs.</p>
+    </div>
+</section>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+{% block title %}Pricing - PixelAI{% endblock %}
+
+{% block content %}
+
+<section class="pricing-header">
+    <span class="eyebrow">PIXELAI MEMBERSHIP</span>
+    <h1>Choose your <span>creative power.</span></h1>
+    <p>Unlock more creativity with plans designed for every creator.</p>
+</section>
+
+<section class="pricing-grid">
+
+    {% for key, plan in plans.items() %}
+    <div class="price-card {% if key == 'pro' %}featured{% endif %}">
+
+        {% if key == 'pro' %}
+        <span class="popular-label">MOST POPULAR</span>
+        {% endif %}
+
+        <h2>{{ plan.name }}</h2>
+
+        <div class="price">
+            ${{ plan.price }}
+            <small>/month</small>
+        </div>
+
+        <div class="image-limit">
+            <strong>{{ plan.limit }}</strong> images per day
+        </div>
+
+        <div class="price-divider"></div>
+
+        <ul>
+            <li>✓ AI Image Generation</li>
+            <li>✓ Personal Image Gallery</li>
+            <li>✓ Daily Usage Tracking</li>
+            <li>✓ Secure Account</li>
+            <li>✓ Premium Black Studio</li>
+        </ul>
+
+        {% if current_user %}
+            {% if key == 'free' %}
+                <a class="price-button"
+                   href="{{ url_for('select_plan', plan=key) }}">
+                   Current Free Plan
+                </a>
+            {% else %}
+                <a class="price-button"
+                   href="{{ url_for('select_plan', plan=key) }}">
+                   Get {{ plan.name }}
+                </a>
+            {% endif %}
+        {% else %}
+            <a class="price-button"
+               href="{{ url_for('register') }}">
+               Get Started
+            </a>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+</section>
+
+<p class="pricing-note">
+    Paid subscriptions require verified payment before activation.
+</p>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+{% block title %}Gallery - PixelAI{% endblock %}
+
+{% block content %}
+
+<section class="gallery-header">
+    <span class="eyebrow">YOUR CREATIVE COLLECTION</span>
+    <h1>Image <span>Gallery.</span></h1>
+    <p>Your generated images in one place.</p>
+</section>
+
+{% if images %}
+<div class="gallery-grid">
+    {% for image in images %}
+    <article class="gallery-card">
+        {% if image.filename %}
+        <a href="{{ url_for('generated_file', filename=image.filename) }}" target="_blank">
+            <img src="{{ url_for('generated_file', filename=image.filename) }}" alt="Generated image" loading="lazy">
+        </a>
+        {% else %}
+        <div class="missing-image">Image file unavailable</div>
+        {% endif %}
+
+        <div class="gallery-info">
+            <p>{{ image.prompt }}</p>
+            <small>{{ image.created_at }}</small>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-gallery">
+    <h2>No images yet.</h2>
+    <p>Your creations will appear here after generation.</p>
+    <a class="primary-button" href="{{ url_for('home') }}">Create your first image →</a>
+</div>
+{% endif %}
+
+{% endblock %}

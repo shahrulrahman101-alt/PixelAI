@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+{% block title %}{{ mode|title }} - PixelAI{% endblock %}
+
+{% block content %}
+
+<section class="auth-wrapper">
+    <div class="auth-card">
+        <span class="eyebrow">WELCOME TO PIXELAI</span>
+
+        {% if mode == "register" %}
+        <h1>Create account.</h1>
+        <p>Start creating with AI today.</p>
+        {% else %}
+        <h1>Welcome back.</h1>
+        <p>Continue your creative journey.</p>
+        {% endif %}
+
+        <form method="POST">
+            {% if mode == "register" %}
+            <label>Username</label>
+            <input name="username" type="text" placeholder="Your username" required>
+
+            <label>Email address</label>
+            <input name="email" type="email" placeholder="you@example.com" required>
+
+            <label>Password</label>
+            <input name="password" type="password" minlength="8" placeholder="At least 8 characters" required>
+            {% else %}
+            <label>Email address</label>
+            <input name="email" type="email" placeholder="you@example.com" required>
+
+            <label>Password</label>
+            <input name="password" type="password" placeholder="Your password" required>
+            {% endif %}
+
+            <button class="primary-button full-button" type="submit">
+                {% if mode == "register" %}Create Account →{% else %}Login →{% endif %}
+            </button>
+        </form>
+
+        {% if mode == "register" %}
+        <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+        {% else %}
+        <p class="auth-switch">New to PixelAI? <a href="{{ url_for('register') }}">Create account</a></p>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}
